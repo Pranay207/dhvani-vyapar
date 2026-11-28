@@ -2,7 +2,7 @@ export const initialCustomers = [
   {
     id: 'cust-1',
     name: 'Ramesh bhai',
-    phone: '9876543210',
+    phone: '8897294138',
     totalOwed: 800,
     dueDate: '2026-11-30', // Next Monday
     dueDateLabel: 'Next Monday (30 Nov)',
@@ -15,7 +15,7 @@ export const initialCustomers = [
   {
     id: 'cust-2',
     name: 'Sharma ji',
-    phone: '9898989898',
+    phone: '8125804055',
     totalOwed: 1200,
     dueDate: '2026-12-01',
     dueDateLabel: 'Tuesday (1 Dec)',

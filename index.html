@@ -53,7 +53,7 @@
       {
         id: 'cust-1',
         name: 'Ramesh bhai',
-        phone: '9876543210',
+        phone: '8897294138',
         totalOwed: 800,
         dueDateLabel: 'Next Monday (30 Nov)',
         lastItems: ['2 bori chawal', '1 kilo tel'],
@@ -62,7 +62,7 @@
       {
         id: 'cust-2',
         name: 'Sharma ji',
-        phone: '9898989898',
+        phone: '8125804055',
         totalOwed: 1200,
         dueDateLabel: 'Tuesday (1 Dec)',
         lastItems: ['1 kilo ghee', '2 kilo daal'],
@@ -225,10 +225,20 @@
       const [transcript, setTranscript] = useState('');
       const [currentDraft, setCurrentDraft] = useState(null);
       const [activeModalCust, setActiveModalCust] = useState(null);
+      const [modalPhone, setModalPhone] = useState('');
       const [todayRecovered, setTodayRecovered] = useState(350);
       const [countdown, setCountdown] = useState(5);
       const [language, setLanguage] = useState('hi-IN');
       const recognitionRef = useRef(null);
+
+      // Ensure updated demo phone numbers
+      useEffect(() => {
+        setCustomers((prev) => prev.map((c) => {
+          if (c.id === 'cust-1' && (c.phone === '9876543210' || !c.phone)) return { ...c, phone: '8897294138' };
+          if (c.id === 'cust-2' && (c.phone === '9898989898' || !c.phone)) return { ...c, phone: '8125804055' };
+          return c;
+        }));
+      }, []);
 
       useEffect(() => {
         localStorage.setItem('dv_customers_standalone', JSON.stringify(customers));
@@ -625,8 +635,11 @@
 
                     {c.totalOwed > 0 && (
                       <button
-                        onClick={() => setActiveModalCust(c)}
-                        className="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30"
+                        onClick={() => {
+                          setActiveModalCust(c);
+                          setModalPhone(c.phone || (c.id === 'cust-1' ? '8897294138' : '8125804055'));
+                        }}
+                        className="p-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition shadow-sm"
                         title="Send WhatsApp Reminder"
                       >
                         💬
@@ -665,7 +678,24 @@
                 </div>
 
                 <div className="p-5 bg-slate-950">
-                  <p className="text-xs text-slate-400 mb-2">Recipient: <strong>{activeModalCust.name} (+91 {activeModalCust.phone})</strong></p>
+                  <div className="mb-3 flex items-center justify-between bg-slate-900/90 p-3 rounded-xl border border-slate-800">
+                    <div>
+                      <p className="text-[11px] text-slate-400 uppercase font-semibold">Recipient Customer</p>
+                      <p className="text-sm font-bold text-white">{activeModalCust.name}</p>
+                    </div>
+                    <div className="text-right">
+                      <p className="text-[11px] text-slate-400 uppercase font-semibold">WhatsApp Number</p>
+                      <div className="flex items-center gap-1 mt-0.5">
+                        <span className="text-xs text-emerald-400 font-bold">+91</span>
+                        <input
+                          type="tel"
+                          value={modalPhone}
+                          onChange={(e) => setModalPhone(e.target.value)}
+                          className="w-28 px-2 py-0.5 bg-slate-950 border border-emerald-500/50 rounded text-xs font-bold text-white text-center focus:border-emerald-400 outline-none"
+                        />
+                      </div>
+                    </div>
+                  </div>
                   
                   <div className="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl text-slate-200 text-sm leading-relaxed">
                     "Namaste {activeModalCust.name}, aapke kirana khate me ₹{activeModalCust.totalOwed} {activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein. Dhanyavad! - Gupta Kirana Store"
@@ -690,7 +720,7 @@
                     Cancel
                   </button>
                   <a
-                    href={`https://wa.me/91${activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} ${activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein. Dhanyavad! - Gupta Kirana Store`)}`}
+                    href={`https://wa.me/91${modalPhone || activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} ${activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein. Dhanyavad! - Gupta Kirana Store`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-[2] text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20"
