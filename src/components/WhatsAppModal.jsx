@@ -5,8 +5,7 @@ export default function WhatsAppModal({ customer, storeName = 'Gupta Kirana Stor
   if (!customer) return null;
 
   const dueText = customer.dueDateLabel ? customer.dueDateLabel : 'Somwar ko';
-  const upiLink = `upi://pay?pa=guptakirana@upi&pn=GuptaKirana&am=${customer.totalOwed}&cu=INR`;
-  const message = `Namaste ${customer.name}, aapke kirana khate me ₹${customer.totalOwed.toLocaleString('en-IN')} ${dueText} baaki hain. Kripya samay par bhej dein.\n\n📱 GPay / PhonePe / Paytm se turant chukta karne ke liye yahan tap karein:\n${upiLink}\n\nDhanyavad! - ${storeName}`;
+  const message = `Namaste ${customer.name}, aapke kirana khate me ₹${customer.totalOwed.toLocaleString('en-IN')} (${dueText}) baaki hain. Kripya samay par bhej dein.\n\nUPI se chukta karein:\nUPI ID: guptakirana@upi\n(GPay / PhonePe / Paytm)\n\nDhanyavad! - ${storeName}`;
   const whatsappUrl = `https://wa.me/91${customer.phone}?text=${encodeURIComponent(message)}`;
 
   return (

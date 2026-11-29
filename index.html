@@ -780,9 +780,9 @@
                     <p className="font-medium text-emerald-300 text-xs">
                       "Namaste {activeModalCust.name}, aapke kirana khate me ₹{activeModalCust.totalOwed} {activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein."
                     </p>
-                    <div className="p-2 bg-slate-900/90 rounded-lg border border-emerald-500/20 flex items-center justify-between">
-                      <span className="text-[11px] text-emerald-400 font-semibold">⚡ 1-Tap UPI Repayment Link Attached</span>
-                      <span className="text-[10px] text-slate-400">GPay / PhonePe / Paytm</span>
+                    <div className="p-2.5 bg-slate-900/90 rounded-lg border border-emerald-500/20 text-[11px] text-slate-300">
+                      <span className="text-emerald-400 font-bold block mb-0.5">UPI ID: guptakirana@upi</span>
+                      <span className="text-[10px] text-slate-400">GPay • PhonePe • Paytm accepted</span>
                     </div>
                     <p className="text-slate-400 text-[11px]">"Dhanyavad! - Gupta Kirana Store"</p>
                   </div>
@@ -806,7 +806,7 @@
                     Cancel
                   </button>
                   <a
-                    href={`https://wa.me/91${modalPhone || activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} ${activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein.\n\n📱 GPay / PhonePe / Paytm se turant chukta karne ke liye yahan tap karein:\nupi://pay?pa=guptakirana@upi&pn=GuptaKirana&am=${activeModalCust.totalOwed}&cu=INR\n\nDhanyavad! - Gupta Kirana Store`)}`}
+                    href={`https://wa.me/91${modalPhone || activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} (${activeModalCust.dueDateLabel}) baaki hain. Kripya samay par bhej dein.\n\nUPI se chukta karein:\nUPI ID: guptakirana@upi\n(GPay / PhonePe / Paytm)\n\nDhanyavad! - Gupta Kirana Store`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-[2] text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition"
