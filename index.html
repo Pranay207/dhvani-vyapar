@@ -111,6 +111,48 @@
       }
     ];
 
+    // --- WEBAUDIO SYNTHESIZER CHIMES (ZERO EXTERNAL FILES) ---
+    function playChime(type = 'success') {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+
+        if (type === 'listen') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.type = 'sine';
+          const now = ctx.currentTime;
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.12);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === 'success') {
+          // Cash register / Paytm-style 3-tone cheerful chord (C5 -> E5 -> G5)
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.type = 'triangle';
+            const now = ctx.currentTime + idx * 0.08;
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            osc.start(now);
+            osc.stop(now + 0.25);
+          });
+        }
+      } catch (err) {
+        console.warn('Audio chime error:', err);
+      }
+    }
+
     // --- CLIENT-SIDE DETERMINISTIC INDIC PARSER ---
     function parseSpokenAmount(text) {
       const clean = text.toLowerCase();
@@ -319,6 +361,7 @@
             recognitionRef.current.lang = language;
             recognitionRef.current.start();
             setIsListening(true);
+            playChime('listen');
           } catch (err) {
             console.warn(err);
           }
@@ -422,6 +465,7 @@
 
         setCurrentDraft(null);
         setTranscript('');
+        playChime('success');
       };
 
       // Total Calculations
@@ -731,15 +775,23 @@
                     </div>
                   </div>
                   
-                  <div className="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl text-slate-200 text-sm leading-relaxed">
-                    "Namaste {activeModalCust.name}, aapke kirana khate me ₹{activeModalCust.totalOwed} {activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein. Dhanyavad! - Gupta Kirana Store"
+                  {/* Message Preview Box */}
+                  <div className="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-2xl text-slate-200 text-xs leading-relaxed space-y-2">
+                    <p className="font-medium text-emerald-300 text-xs">
+                      "Namaste {activeModalCust.name}, aapke kirana khate me ₹{activeModalCust.totalOwed} {activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein."
+                    </p>
+                    <div className="p-2 bg-slate-900/90 rounded-lg border border-emerald-500/20 flex items-center justify-between">
+                      <span className="text-[11px] text-emerald-400 font-semibold">⚡ 1-Tap UPI Repayment Link Attached</span>
+                      <span className="text-[10px] text-slate-400">GPay / PhonePe / Paytm</span>
+                    </div>
+                    <p className="text-slate-400 text-[11px]">"Dhanyavad! - Gupta Kirana Store"</p>
                   </div>
 
                   <div className="mt-4 flex items-center justify-between p-3 bg-slate-900 rounded-xl border border-slate-800">
                     <span className="text-xs text-slate-300">🔊 Preview Voice Message:</span>
                     <button
                       onClick={() => speak(`Namaste ${activeModalCust.name}, aapke kirana khate me ${activeModalCust.totalOwed} rupaye baaki hain. Dhanyavad.`)}
-                      className="px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-bold rounded-lg border border-amber-500/40"
+                      className="px-3 py-1 bg-amber-500/20 text-amber-300 text-xs font-bold rounded-lg border border-amber-500/40 hover:bg-amber-500/30 transition"
                     >
                       Play Audio
                     </button>
@@ -749,15 +801,15 @@
                 <div className="p-4 bg-slate-900 border-t border-slate-800 flex items-center gap-3">
                   <button
                     onClick={() => setActiveModalCust(null)}
-                    className="flex-1 py-3 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm"
+                    className="flex-1 py-3 rounded-xl bg-slate-800 text-slate-300 font-semibold text-sm hover:bg-slate-700 transition"
                   >
                     Cancel
                   </button>
                   <a
-                    href={`https://wa.me/91${modalPhone || activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} ${activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein. Dhanyavad! - Gupta Kirana Store`)}`}
+                    href={`https://wa.me/91${modalPhone || activeModalCust.phone}?text=${encodeURIComponent(`Namaste ${activeModalCust.name}, aapke kirana khate me ₹${activeModalCust.totalOwed} ${activeModalCust.dueDateLabel} baaki hain. Kripya samay par bhej dein.\n\n📱 GPay / PhonePe / Paytm se turant chukta karne ke liye yahan tap karein:\nupi://pay?pa=guptakirana@upi&pn=GuptaKirana&am=${activeModalCust.totalOwed}&cu=INR\n\nDhanyavad! - Gupta Kirana Store`)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-[2] text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20"
+                    className="flex-[2] text-center py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm shadow-lg shadow-emerald-500/20 transition"
                   >
                     Open in WhatsApp ↗
                   </a>
