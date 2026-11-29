@@ -37,27 +37,49 @@ const TRADE_UNITS = [
 export function parseSpokenAmount(text) {
   const clean = text.toLowerCase();
   
-  // Direct numeric digits (e.g. 800, 900, 1200)
-  const digitMatch = clean.match(/(\d+)/);
-  if (digitMatch) {
-    return parseInt(digitMatch[1], 10);
-  }
-
-  // Spoken composite Hindi numbers
-  // e.g. "aath sau" -> 800, "baarah sau" -> 1200, "pandrah sau" -> 1500
-  if (clean.includes('aath sau')) return 800;
+  // 1. Spoken compound Hindi amounts (sau, hazar)
+  if (clean.includes('paanch hazar') || clean.includes('panch hazar') || clean.includes('5 hazar')) return 5000;
+  if (clean.includes('dus hazar') || clean.includes('das hazar') || clean.includes('10 hazar')) return 10000;
+  if (clean.includes('ek hazar') || clean.includes('ek hazaar') || clean.includes('1 hazar')) return 1000;
+  if (clean.includes('do hazar') || clean.includes('2 hazar')) return 2000;
   if (clean.includes('baarah sau') || clean.includes('barah sau')) return 1200;
   if (clean.includes('pandrah sau')) return 1500;
   if (clean.includes('chaar sau pachaas') || clean.includes('char sau pachas')) return 450;
   if (clean.includes('teen sau pachaas') || clean.includes('teen sau pachas')) return 350;
-  if (clean.includes('do sau')) return 200;
-  if (clean.includes('paanch sau') || clean.includes('panch sau')) return 500;
-  if (clean.includes('ek hazar') || clean.includes('ek hazaar')) return 1000;
-  if (clean.includes('do hazar')) return 2000;
-  if (clean.includes('paanch hazar') || clean.includes('panch hazar')) return 5000;
+  if (clean.includes('dhai sau') || clean.includes('do sau pachaas')) return 250;
+  if (clean.includes('aath sau')) return 800;
   if (clean.includes('nau sau')) return 900;
   if (clean.includes('saat sau')) return 700;
-  if (clean.includes('chhe sau')) return 600;
+  if (clean.includes('chhe sau') || clean.includes('che sau')) return 600;
+  if (clean.includes('paanch sau') || clean.includes('panch sau')) return 500;
+  if (clean.includes('chaar sau') || clean.includes('char sau')) return 400;
+  if (clean.includes('teen sau')) return 300;
+  if (clean.includes('do sau')) return 200;
+  if (clean.includes('ek sau')) return 100;
+
+  // 2. Look for digit explicitly paired with currency terms
+  // e.g. "800 rupaye", "₹800", "rs 800", "800 bache", "800 baki", "800 udhar", "800 jama"
+  const rupeeMatch = clean.match(/(?:₹|rs\.?|inr)?\s*(\d+)\s*(?:rupaye|rupee|rs|bache|baki|udhar|jama)/i);
+  if (rupeeMatch) {
+    return parseInt(rupeeMatch[1], 10);
+  }
+
+  // 3. Look for digit at the end of the sentence or right before punctuation
+  const endDigitMatch = clean.match(/(\d+)\s*(?:rupaye)?[\.\,\s]*$/);
+  if (endDigitMatch) {
+    return parseInt(endDigitMatch[1], 10);
+  }
+
+  // 4. Any numbers not followed by trade units (bori, kilo, packet, etc.)
+  const allNumbers = [...clean.matchAll(/(\d+)\s*([a-z]+)?/g)];
+  const tradeUnits = ['bori', 'bora', 'kilo', 'kg', 'packet', 'dabba', 'pao', 'ser', 'gram', 'gm', 'liter', 'litre'];
+  for (let i = allNumbers.length - 1; i >= 0; i--) {
+    const num = parseInt(allNumbers[i][1], 10);
+    const nextWord = (allNumbers[i][2] || '').toLowerCase();
+    if (!tradeUnits.includes(nextWord)) {
+      return num;
+    }
+  }
 
   return null;
 }
@@ -142,7 +164,7 @@ export function parseItems(text) {
     const itemName = match[3];
 
     // Filter out common non-item words
-    const stopWords = ['ko', 'aur', 'diya', 'liye', 'hain', 'rupaye', 'bache', 'denge', 'bhai', 'didi', 'ji', 'udhar', 'jama', 'nahi', 'par'];
+    const stopWords = ['ko', 'aur', 'diya', 'liye', 'hain', 'rupaye', 'bache', 'denge', 'bhai', 'didi', 'ji', 'udhar', 'jama', 'nahi', 'par', 'sau', 'hazar', 'hazaar', 'baki', 'seth'];
     if (!stopWords.includes(itemName) && !stopWords.includes(unit)) {
       items.push({
         quantity: isNaN(qtyStr) ? (HINDI_NUMBER_MAP[qtyStr] || 1) : parseInt(qtyStr, 10),
@@ -169,7 +191,8 @@ export function parseTransactionUtterance(text, existingCustomers = [], currentD
 
   // 1. Correction check (e.g. "nahi, 800 nahi, 900" or "galat" or "800 nahi 900")
   if (clean.includes('nahi') || clean.includes('galat') || clean.includes('wapas') || clean.includes('cancel')) {
-    const newAmount = parseSpokenAmount(clean);
+    const afterNahi = clean.split('nahi').pop();
+    const newAmount = parseSpokenAmount(afterNahi) || parseSpokenAmount(clean);
     if (newAmount && currentDraft) {
       return {
         intent: 'CORRECTION',

@@ -112,24 +112,68 @@
     ];
 
     // --- CLIENT-SIDE DETERMINISTIC INDIC PARSER ---
+    function parseSpokenAmount(text) {
+      const clean = text.toLowerCase();
+      
+      // 1. Spoken compound Hindi amounts (sau, hazar)
+      if (clean.includes('paanch hazar') || clean.includes('panch hazar') || clean.includes('5 hazar')) return 5000;
+      if (clean.includes('dus hazar') || clean.includes('das hazar') || clean.includes('10 hazar')) return 10000;
+      if (clean.includes('ek hazar') || clean.includes('ek hazaar') || clean.includes('1 hazar')) return 1000;
+      if (clean.includes('do hazar') || clean.includes('2 hazar')) return 2000;
+      if (clean.includes('baarah sau') || clean.includes('barah sau')) return 1200;
+      if (clean.includes('pandrah sau')) return 1500;
+      if (clean.includes('chaar sau pachaas') || clean.includes('char sau pachas')) return 450;
+      if (clean.includes('teen sau pachaas') || clean.includes('teen sau pachas')) return 350;
+      if (clean.includes('dhai sau') || clean.includes('do sau pachaas')) return 250;
+      if (clean.includes('aath sau')) return 800;
+      if (clean.includes('nau sau')) return 900;
+      if (clean.includes('saat sau')) return 700;
+      if (clean.includes('chhe sau') || clean.includes('che sau')) return 600;
+      if (clean.includes('paanch sau') || clean.includes('panch sau')) return 500;
+      if (clean.includes('chaar sau') || clean.includes('char sau')) return 400;
+      if (clean.includes('teen sau')) return 300;
+      if (clean.includes('do sau')) return 200;
+      if (clean.includes('ek sau')) return 100;
+
+      // 2. Look for digit explicitly paired with currency terms
+      const rupeeMatch = clean.match(/(?:₹|rs\.?|inr)?\s*(\d+)\s*(?:rupaye|rupee|rs|bache|baki|udhar|jama)/i);
+      if (rupeeMatch) {
+        return parseInt(rupeeMatch[1], 10);
+      }
+
+      // 3. Look for digit at the end of the sentence or right before punctuation
+      const endDigitMatch = clean.match(/(\d+)\s*(?:rupaye)?[\.\,\s]*$/);
+      if (endDigitMatch) {
+        return parseInt(endDigitMatch[1], 10);
+      }
+
+      // 4. Any numbers not followed by trade units (bori, kilo, packet, etc.)
+      const allNumbers = [...clean.matchAll(/(\d+)\s*([a-z]+)?/g)];
+      const tradeUnits = ['bori', 'bora', 'kilo', 'kg', 'packet', 'dabba', 'pao', 'ser', 'gram', 'gm', 'liter', 'litre'];
+      for (let i = allNumbers.length - 1; i >= 0; i--) {
+        const num = parseInt(allNumbers[i][1], 10);
+        const nextWord = (allNumbers[i][2] || '').toLowerCase();
+        if (!tradeUnits.includes(nextWord)) {
+          return num;
+        }
+      }
+
+      return 0;
+    }
+
     function parseTransaction(text, existingCustomers, currentDraft) {
       const clean = text.toLowerCase().trim();
 
       // 1. Correction Loop (nahi, 800 nahi, 900)
       if (clean.includes('nahi') || clean.includes('galat') || clean.includes('wapas') || clean.includes('cancel')) {
-        const digitMatch = clean.match(/(\d+)/);
-        let newAmount = digitMatch ? parseInt(digitMatch[1], 10) : null;
-        if (!newAmount) {
-          if (clean.includes('nau sau')) newAmount = 900;
-          if (clean.includes('aath sau')) newAmount = 800;
-          if (clean.includes('hazar')) newAmount = 1000;
-        }
+        const afterNahi = clean.split('nahi').pop();
+        const newAmount = parseSpokenAmount(afterNahi) || parseSpokenAmount(clean);
 
         if (newAmount && currentDraft) {
           return {
             intent: 'CORRECTION',
             newAmount: newAmount,
-            feedbackAudio: `Rupaye badal kar ${newAmount} kar diye.`
+            feedbackAudio: `Rupaye badal kar ${newAmount} kar दिए.`
           };
         }
         return {
@@ -162,22 +206,8 @@
         }
       }
 
-      // 5. Extract Amount
-      let amount = 0;
-      const digitMatch = clean.match(/(\d+)/);
-      if (digitMatch) {
-        amount = parseInt(digitMatch[1], 10);
-      } else {
-        if (clean.includes('aath sau')) amount = 800;
-        else if (clean.includes('baarah sau') || clean.includes('barah sau')) amount = 1200;
-        else if (clean.includes('pandrah sau')) amount = 1500;
-        else if (clean.includes('teen sau pachaas') || clean.includes('teen sau pachas')) amount = 350;
-        else if (clean.includes('chaar sau pachaas') || clean.includes('char sau pachas')) amount = 450;
-        else if (clean.includes('do sau')) amount = 200;
-        else if (clean.includes('paanch sau')) amount = 500;
-        else if (clean.includes('nau sau')) amount = 900;
-        else if (clean.includes('hazar') || clean.includes('hazaar')) amount = 1000;
-      }
+      // 5. Extract Amount using improved logic
+      const amount = parseSpokenAmount(text);
 
       // 6. Extract Items with Units
       const items = [];
