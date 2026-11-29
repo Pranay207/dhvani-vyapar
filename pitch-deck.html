@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DhvaniVyapar - Pitch Deck (Scaler x Wispr Flow)</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #0b0f19;
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .slide-page {
+        page-break-after: always !important;
+        break-after: page !important;
+        border: 1px solid #cbd5e1 !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        margin-bottom: 0 !important;
+        min-height: 100vh !important;
+      }
+      .slide-dark-box {
+        background-color: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+        color: #0f172a !important;
+      }
+      .slide-text-light {
+        color: #047857 !important;
+      }
+      .slide-text-amber {
+        color: #b45309 !important;
+      }
+      .slide-text-slate {
+        color: #475569 !important;
+      }
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-8">
+
+  <!-- Print Control Bar -->
+  <div class="no-print max-w-4xl mx-auto mb-6 p-4 bg-slate-900 border border-slate-700 rounded-2xl flex items-center justify-between shadow-2xl">
+    <div>
+      <h2 class="text-base font-extrabold text-white">DhvaniVyapar — Official Pitch Deck</h2>
+      <p class="text-xs text-slate-400">Covers all 4 hackathon criteria in selectable text. Ready to export.</p>
+    </div>
+    <button 
+      onclick="window.print()" 
+      class="px-5 py-2.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm rounded-xl shadow-lg shadow-emerald-500/20 transition flex items-center gap-2"
+    >
+      🖨️ Save as PDF (Ctrl + P)
+    </button>
+  </div>
+
+  <div class="max-w-4xl mx-auto space-y-8">
+
+    <!-- SLIDE 1: Title & Overview -->
+    <div class="slide-page p-8 sm:p-12 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl relative overflow-hidden flex flex-col justify-between min-h-[500px]">
+      <div>
+        <div className="flex items-center gap-2 mb-4">
+          <span class="px-3 py-1 bg-amber-500/20 text-amber-400 font-bold text-xs uppercase tracking-widest rounded-md border border-amber-500/30">
+            Scaler × Wispr Flow Hackathon · Round 2
+          </span>
+          <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 font-bold text-xs uppercase tracking-widest rounded-md border border-emerald-500/30">
+            Theme: Livelihoods & Small Business
+          </span>
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-4">
+          DhvaniVyapar <span class="text-amber-400 font-serif font-normal">(ध्वनि व्यापार)</span>
+        </h1>
+        <p class="text-xl font-bold text-emerald-400 mt-2">
+          Zero-Touch Ambient Voice Ledger for Bharat’s 65 Million Micro-Merchants
+        </p>
+        <p class="text-sm text-slate-400 mt-4 max-w-2xl leading-relaxed slide-text-slate">
+          Transforming daily credit tracking (<em class="text-slate-200">udhaar</em>) and Kirana bookkeeping from manual, hands-busy typing into a natural, zero-touch conversational voice experience.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800 mt-8 slide-dark-box">
+        <div>
+          <p class="text-xs uppercase font-bold text-slate-500">Target Segment</p>
+          <p class="text-sm font-bold text-white mt-1">65M+ Kirana & Mandi Merchants</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase font-bold text-slate-500">Core Interaction</p>
+          <p class="text-sm font-bold text-amber-400 mt-1">100% Hands-Free Voice In/Out</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase font-bold text-slate-500">Architecture</p>
+          <p class="text-sm font-bold text-emerald-400 mt-1">Zero Secret Keys • ₹0 Cloud Cost</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 2: Problem & Solution -->
+    <div class="slide-page p-8 sm:p-12 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col justify-between min-h-[500px]">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 1</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Problem and Solution</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <!-- Problem Box -->
+          <div class="p-6 bg-slate-950/80 border border-red-500/30 rounded-2xl slide-dark-box">
+            <h3 class="text-base font-bold text-red-400 flex items-center gap-2 mb-2">
+              ⚠️ The Bharat Problem
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed slide-text-slate">
+              Over <strong>65 million micro-merchants</strong> drive India's informal retail trade. While UPI digitized cash collection, credit tracking (<em>udhaar</em>) remains trapped in paper diaries (<em>bahi-khata</em>).
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4 slide-text-slate">
+              <li>• <strong>Hands-Busy Reality:</strong> Merchants' hands are physically occupied measuring grain, cutting vegetables, or counting cash. Keyboards fail during peak rush.</li>
+              <li>• <strong>15% Revenue Leakage:</strong> Postponed ledger entries are forgotten by nightfall, leaking 10–15% in unrecorded debts.</li>
+              <li>• <strong>Bookkeeping Fatigue:</strong> 90 minutes wasted nightly on manual ledger balancing.</li>
+              <li>• <strong>Awkward Debt Collection:</strong> Confrontational debt-chasing damages community relationships.</li>
+            </ul>
+          </div>
+
+          <!-- Solution Box -->
+          <div class="p-6 bg-slate-950/80 border border-emerald-500/30 rounded-2xl slide-dark-box">
+            <h3 class="text-base font-bold text-emerald-400 flex items-center gap-2 mb-2">
+              ✨ The DhvaniVyapar Solution
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed slide-text-slate">
+              An <strong>ambient, zero-touch voice operating system</strong> where merchants record sales 100% hands-free at the point of trade.
+            </p>
+            <ul class="text-xs text-slate-400 space-y-2 mt-4 slide-text-slate">
+              <li>• <strong>Spoken Natural Hinglish:</strong> <em>"Ramesh bhai ko 2 bori chawal aur 1 kilo tel udhar diya, aath sau rupaye bache hain, Somwar ko denge."</em></li>
+              <li>• <strong>Indic NLP Parser:</strong> Separates unit quantities (<em>bori, pao, ser</em>) from prices (<em>₹800</em>) in &lt;500ms.</li>
+              <li>• <strong>Dual Audio Loop:</strong> Speaks back Hindi confirmation in &lt;2s and auto-saves with an audio chime.</li>
+              <li>• <strong>Conversational Correction:</strong> Saying <em>"nahi, 800 nahi, 900"</em> updates only the price without menu taps.</li>
+              <li>• <strong>WhatsApp + UPI Recovery:</strong> Generates polite vernacular reminders with direct UPI repayment ID attached.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-emerald-950/40 border border-emerald-500/30 rounded-xl mt-6 slide-dark-box">
+        <p class="text-xs font-semibold text-emerald-300 text-center">
+          💡 Key Innovation: Moving from "software that requires data entry" to "ambient software that captures economic activity through natural speech."
+        </p>
+      </div>
+    </div>
+
+    <!-- SLIDE 3: Who It Is For -->
+    <div class="slide-page p-8 sm:p-12 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col justify-between min-h-[500px]">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 2</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Who It Is For (Market & Users)</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <p class="text-xs uppercase font-bold text-amber-400">Core Users</p>
+            <h4 class="text-lg font-black text-white mt-1">Kirana & Mandi Traders</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              Low-to-mid digital literacy shopkeepers aged 25–60 in Tier 2, Tier 3, and rural India. Handling 50–150 customers daily in high-decibel markets.
+            </p>
+          </div>
+
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <p class="text-xs uppercase font-bold text-emerald-400">Secondary Beneficiaries</p>
+            <h4 class="text-lg font-black text-white mt-1">400M+ Consumers</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              Everyday Indian households who rely on informal grocery credit cycles tied to monthly paychecks, benefiting from transparent digital statements.
+            </p>
+          </div>
+
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <p class="text-xs uppercase font-bold text-blue-400">Market Size (TAM)</p>
+            <h4 class="text-lg font-black text-white mt-1">65 Million MSMEs</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              India's informal retail sector transacts over ₹50,000 Crore daily, where digital ledger adoption has lagged due to typing friction.
+            </p>
+          </div>
+        </div>
+
+        <!-- Quantifiable ROI Table -->
+        <div class="mt-6 border border-slate-800 rounded-2xl overflow-hidden slide-dark-box">
+          <div class="p-3 bg-slate-800/80 border-b border-slate-700/60 font-bold text-xs text-slate-200">
+            📊 Quantifiable Economic ROI for the Merchant
+          </div>
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-950/60 text-slate-400 border-b border-slate-800">
+              <tr>
+                <th class="p-3">Metric</th>
+                <th class="p-3">Paper / Manual Apps</th>
+                <th class="p-3">With DhvaniVyapar</th>
+                <th class="p-3 text-emerald-400">Economic Gain</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-800 text-slate-300">
+              <tr>
+                <td class="p-3 font-semibold">Nightly Ledger Balancing</td>
+                <td class="p-3 text-slate-400">90 minutes manual tally</td>
+                <td class="p-3 font-bold text-white">&lt; 5 minutes (1-click export)</td>
+                <td class="p-3 font-bold text-emerald-400">&gt;94% time saved daily</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Unrecorded Credit Leakage</td>
+                <td class="p-3 text-slate-400">10%–15% forgotten entries</td>
+                <td class="p-3 font-bold text-white">0% (captured at point of sale)</td>
+                <td class="p-3 font-bold text-emerald-400">+₹8,000–₹15,000/mo retained</td>
+              </tr>
+              <tr>
+                <td class="p-3 font-semibold">Credit Recovery Cycle (DSO)</td>
+                <td class="p-3 text-slate-400">28 to 30 days</td>
+                <td class="p-3 font-bold text-white">&lt; 10 days (WhatsApp + UPI)</td>
+                <td class="p-3 font-bold text-emerald-400">3x faster working capital</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- SLIDE 4: What It Depends On -->
+    <div class="slide-page p-8 sm:p-12 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col justify-between min-h-[500px]">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 3</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">What It Depends On (Architecture & Fallback)</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+          <div class="p-6 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <h4 class="text-sm font-extrabold text-amber-400 uppercase tracking-wider mb-3">
+              🛠️ Technical Stack & Tools
+            </h4>
+            <ul class="text-xs text-slate-300 space-y-2.5 slide-text-slate">
+              <li>• <strong>Speech Recognition:</strong> Native browser Web Speech API (<code>webkitSpeechRecognition</code>) set to <code>hi-IN</code> and <code>en-IN</code>.</li>
+              <li>• <strong>Indic NLP Parser:</strong> Deterministic client-side slot extractor for quantities, units (bori, pao, ser), prices, and dates.</li>
+              <li>• <strong>Voice Synthesis (TTS):</strong> Native browser <code>SpeechSynthesis</code> for &lt;2s spoken audio confirmation.</li>
+              <li>• <strong>Audio Synthesizer:</strong> HTML5 Web Audio API for eyes-free chimes (0 audio file dependencies).</li>
+              <li>• <strong>Debt Recovery Protocol:</strong> WhatsApp Click-to-Chat (<code>wa.me</code>) + universal UPI deep-link strings.</li>
+            </ul>
+          </div>
+
+          <div class="p-6 bg-slate-950/80 border border-emerald-500/30 rounded-2xl slide-dark-box">
+            <h4 class="text-sm font-extrabold text-emerald-400 uppercase tracking-wider mb-3">
+              🛡️ Failure & Cost Resilience (What If Tools Get Costly?)
+            </h4>
+            <div class="text-xs text-slate-300 space-y-3 slide-text-slate">
+              <p>
+                <strong>1. Zero Cloud Dependency (100% Free):</strong> The current prototype runs completely on device via standard browser APIs. It requires <strong>₹0.00 in cloud tokens</strong> or paid subscriptions.
+              </p>
+              <p>
+                <strong>2. Offline-First Resilience:</strong> If internet connectivity drops in rural mandis, entries queue in <code>localStorage</code> and sync when online.
+              </p>
+              <p>
+                <strong>3. Hybrid Fallback Model:</strong> For scaling to complex dialect queries, we use a tiered cascade: deterministic client regex handles 90% of standard orders at ₹0 cost, routing only ambiguous queries to lightweight models. If external APIs stop working, the core ledger remains 100% functional.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 bg-slate-950 border border-slate-800 rounded-xl mt-6 text-center slide-dark-box">
+        <p class="text-xs text-slate-400">
+          🐳 Dockerized for Scaler Grader: Includes <code>docker-compose.yml</code> exposing port <code>3000:3000</code> with <code>.env.example</code>.
+        </p>
+      </div>
+    </div>
+
+    <!-- SLIDE 5: Launch Plan & Growth -->
+    <div class="slide-page p-8 sm:p-12 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl flex flex-col justify-between min-h-[500px]">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Section 4</span>
+        <h2 class="text-3xl font-extrabold text-white mt-1">Launch Plan & Scaling Roadmap</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <span class="text-xs font-bold text-amber-400 uppercase">Phase 1 (Month 1)</span>
+            <h4 class="text-base font-extrabold text-white mt-1">4-Week Hyperlocal Pilot</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              Deploy with 20–30 Kirana and Mandi merchants in Indore (e.g., Choithram Mandi) A/B tested against a paper control group.
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-800 text-[11px] text-emerald-400">
+              Target: &ge;30 logs/day, &lt;5 min night reconciliation, recovery cycle &lt;10 days.
+            </div>
+          </div>
+
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <span class="text-xs font-bold text-emerald-400 uppercase">Phase 2 (Months 2–6)</span>
+            <h4 class="text-base font-extrabold text-white mt-1">Mandi & Stockist Distribution</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              Partner with Vyapar Mandals and FMCG wholesale distributors (Unilever/ITC stockists) whose cash flows benefit from digitized retailer credit.
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-800 text-[11px] text-slate-300">
+              Viral Loop: WhatsApp reminders spread DhvaniVyapar peer-to-peer among merchants.
+            </div>
+          </div>
+
+          <div class="p-5 bg-slate-950/80 border border-slate-800 rounded-2xl slide-dark-box">
+            <span class="text-xs font-bold text-blue-400 uppercase">Phase 3 (Months 6–12)</span>
+            <h4 class="text-base font-extrabold text-white mt-1">Micro-Loan Underwriting</h4>
+            <p class="text-xs text-slate-400 mt-2 leading-relaxed slide-text-slate">
+              Free voice ledger forever. Monetize by partnering with NBFCs and banks to offer Mudra / PM SVANidhi loans backed by verified voice-ledger transaction trails.
+            </p>
+            <div class="mt-3 pt-3 border-t border-slate-800 text-[11px] text-blue-400">
+              Financial inclusion for India's unbanked merchant class.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 mt-8 flex items-center justify-between text-xs text-slate-400 slide-dark-box">
+        <p><strong>DhvaniVyapar:</strong> Built by Pranay Tej for Scaler × Wispr Flow Hackathon</p>
+        <p>Live: <code>pranay207.github.io/dhvani-vyapar/</code> • GitHub: <code>github.com/Pranay207/dhvani-vyapar</code></p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
