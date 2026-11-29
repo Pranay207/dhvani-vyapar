@@ -287,9 +287,13 @@ export default function App() {
 
       {/* Primary Voice Action Center */}
       <div className="my-6 p-6 rounded-3xl bg-gradient-to-b from-slate-800/80 via-slate-900 to-slate-950 border border-slate-700/60 shadow-2xl text-center relative overflow-hidden">
-        <div className="absolute top-3 right-4 flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded-full border border-emerald-500/30">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-          No Keys Required (Client Voice OS)
+        <div className={`absolute top-3 right-4 flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-0.5 rounded-full border transition-all ${
+          isListening 
+            ? 'text-red-300 bg-red-950/80 border-red-500/40 animate-pulse' 
+            : 'text-emerald-400 bg-emerald-950/60 border-emerald-500/30'
+        }`}>
+          <span className={`w-2 h-2 rounded-full ${isListening ? 'bg-red-400' : 'bg-emerald-400'}`}></span>
+          {isListening ? 'Recording • सुन रहा है' : 'Voice Ready • माइक तैयार'}
         </div>
 
         <p className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
