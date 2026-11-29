@@ -13,12 +13,18 @@ You can run and test **DhvaniVyapar** immediately:
 ### Option A: Direct Browser Execution (Instant)
 Simply double-click or open `index.html` in **Google Chrome** or **Microsoft Edge**:
 ```bash
-# Or via simple static server if preferred:
+# Or via simple static server:
 npx serve .
 # Or Python:
 python -m http.server 3000
 ```
 Open [http://localhost:3000](http://localhost:3000) (or file path in Chrome).
+
+### Option B: One-Command Docker Setup
+```bash
+docker compose up
+```
+Open [http://localhost:3000](http://localhost:3000) directly. Starts instantly without any keys.
 
 ---
 
