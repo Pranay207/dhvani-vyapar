@@ -1,8 +1,5 @@
 # 🎙️ DhvaniVyapar (ध्वनि व्यापार)
 ### Zero-Touch Ambient Voice Ledger for Bharat's 65 Million Micro-Merchants
-> Built for the **Scaler × Wispr Flow "India Runs on Voice: Build for Bharat"** Hackathon (Round 2)  
-> **Theme:** Livelihoods and Small Business  
-> **Core Rule Check:** Starts 100% locally with **ZERO secret keys required**.
 
 ---
 
