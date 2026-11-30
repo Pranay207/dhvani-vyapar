@@ -5,10 +5,6 @@
 [![Hackathon](https://img.shields.io/badge/Scaler_x_Wispr_Flow-Round_2-amber?style=for-the-badge)](https://hackos.scaler.com/wispr/dashboard.html)
 [![Zero Secret Keys](https://img.shields.io/badge/Zero_Secret_Keys-100%25_Local-blue?style=for-the-badge)](https://github.com/Pranay207/dhvani-vyapar)
 
-<p align="center">
-  <img src="assets/app-screenshot.png" alt="DhvaniVyapar Mobile & Web Interface" width="700" style="border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);" />
-</p>
-
 ---
 
 ## 🚀 Quick Start (Zero Setup Friction)
