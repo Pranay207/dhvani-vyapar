@@ -6,11 +6,6 @@
 [![Hackathon](https://img.shields.io/badge/Scaler_x_Wispr_Flow-Round_2-amber?style=for-the-badge)](https://hackos.scaler.com/wispr/dashboard.html)
 [![Zero Secret Keys](https://img.shields.io/badge/Zero_Secret_Keys-100%25_Local-blue?style=for-the-badge)](https://github.com/Pranay207/dhvani-vyapar)
 
-> ### 🎥 **[▶️ Watch the 3-Minute Demo Video on YouTube](https://www.youtube.com/watch?v=7-fQWl4Ncew)**
-> * **🌐 Live Web App:** [https://pranay207.github.io/dhvani-vyapar/](https://pranay207.github.io/dhvani-vyapar/)
-> * **📄 Pitch Deck:** [DhvaniVyapar_Pitch_Deck.pdf](DhvaniVyapar_Pitch_Deck.pdf)
-> * **⚡ Core Guarantee:** Starts locally with **ZERO secret keys** on Docker port `3000:3000`.
-
 ---
 
 ## 🚀 Quick Start (Zero Setup Friction)
