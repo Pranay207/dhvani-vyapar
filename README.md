@@ -2,6 +2,7 @@
 ### Zero-Touch Ambient Voice Ledger for Bharat's 65 Million Micro-Merchants
 
 [![Live App](https://img.shields.io/badge/Live_App-pranay207.github.io-emerald?style=for-the-badge&logo=googlechrome)](https://pranay207.github.io/dhvani-vyapar/)
+[![Demo Video](https://img.shields.io/badge/YouTube_Demo-Watch_Video-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=7-fQWl4Ncew)
 [![Hackathon](https://img.shields.io/badge/Scaler_x_Wispr_Flow-Round_2-amber?style=for-the-badge)](https://hackos.scaler.com/wispr/dashboard.html)
 [![Zero Secret Keys](https://img.shields.io/badge/Zero_Secret_Keys-100%25_Local-blue?style=for-the-badge)](https://github.com/Pranay207/dhvani-vyapar)
 
