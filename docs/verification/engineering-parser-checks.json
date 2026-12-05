@@ -1,0 +1,202 @@
+{
+  "reviewed_on": "2026-12-05",
+  "code_revision": "7eba390a3e31f0f5f583041c42114bd6df155971",
+  "runtime": "v24.11.0",
+  "timezone": "Asia/Calcutta",
+  "source_sha256": {
+    "index.html": "5f437b721fea4c8b4be701fd2065c27fd0a834c4cfed1024a0036a7ee82dce02",
+    "src/engine/parser.js": "89224d1f22d1b9bca5b1a79b2288a9fd3891ce95f176e457386dc47ee04beac1",
+    "src/data/mockData.js": "b8b489073e99cbc8589dc41ec6c998d79dd48ba6196a8a917e7a18246af4f105",
+    "src/App.jsx": "2f8641566640fc270da3c5edbea5486a780ee9dcd1fadcdbdee71b9ab382e64a",
+    "src/components/ConfirmationCard.jsx": "169a10e6b12b5c46f4989868e086d1999d03cd320097aa9505d7c551a043be7e",
+    "test-user-scenarios.js": "ab3b588517d4c672f4b472ce8fc3fe901f2e7ed82f26e9e7a04e74fa1c6ad8d2"
+  },
+  "method": "Imported the modular parser; evaluated only the plain-JavaScript parser functions extracted from index.html in a Node VM. No React render, browser speech, network provider or ledger persistence was exercised.",
+  "scenario_script": {
+    "command": "node test-user-scenarios.js",
+    "actual_cases": 7,
+    "passed": 7,
+    "failed": 0,
+    "exit_code": 0,
+    "scope": "Customer, amount, type, one initial high-value flag, correction and discard checks. The script prints counters and does not set a failing exit status when its failed counter is nonzero."
+  },
+  "probes": [
+    {
+      "name": "standard_credit",
+      "input": "Ramesh bhai ko 2 bori chawal aur 1 kilo tel udhar diya, aath sau rupaye bache hain, Somwar ko denge.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 800,
+        "items": "2 bori chawal, 1 kilo tel",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 800,
+        "items": "2 bori chawal, 1 kilo tel",
+        "due_date": "2026-11-29",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      }
+    },
+    {
+      "name": "payment",
+      "input": "Sunita didi ne teen sau pachas rupaye jama kiye.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Sunita didi",
+        "amount": 350,
+        "items": "Kirana essentials",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Sunita didi",
+        "amount": 350,
+        "items": "Kirana items",
+        "due_date": "2026-12-03",
+        "due_label": "In 7 days (4 Dec)",
+        "requires_verification": false
+      }
+    },
+    {
+      "name": "threshold_and_quantities",
+      "input": "Verma ji ko 5 bori chawal aur 10 packet tel, paanch hazar rupaye udhar diya.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Verma ji",
+        "amount": 5000,
+        "items": "2 bori chawal, 1 kilo tel",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": true
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Verma ji",
+        "amount": 5000,
+        "items": "5 bori chawal, 10 packet tel",
+        "due_date": "2026-12-03",
+        "due_label": "In 7 days (4 Dec)",
+        "requires_verification": true
+      }
+    },
+    {
+      "name": "missing_amount",
+      "input": "Ramesh bhai ko chawal udhar diya.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 0,
+        "items": "2 bori chawal",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 0,
+        "items": "2 bori chawal",
+        "due_date": "2026-12-03",
+        "due_label": "In 7 days (4 Dec)",
+        "requires_verification": false
+      }
+    },
+    {
+      "name": "native_hindi_script",
+      "input": "रमेश भाई को आठ सौ रुपये उधार दिया.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Unknown Customer",
+        "amount": 0,
+        "items": "Kirana essentials",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Unknown Customer",
+        "amount": 0,
+        "items": "Kirana items",
+        "due_date": "2026-12-03",
+        "due_label": "In 7 days (4 Dec)",
+        "requires_verification": false
+      }
+    },
+    {
+      "name": "fractional_currency",
+      "input": "Ramesh bhai ko 650.50 rupaye udhar diya.",
+      "inline": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 50,
+        "items": "Kirana essentials",
+        "due_label": "Next Monday (30 Nov)",
+        "requires_verification": false
+      },
+      "modular": {
+        "intent": "RECORD_TRANSACTION",
+        "customer": "Ramesh bhai",
+        "amount": 50,
+        "items": "Kirana items",
+        "due_date": "2026-12-03",
+        "due_label": "In 7 days (4 Dec)",
+        "requires_verification": false
+      }
+    },
+    {
+      "name": "correction_with_draft",
+      "input": "nahi, 800 nahi, 900 rupaye.",
+      "inline": {
+        "intent": "CORRECTION",
+        "amount": 900
+      },
+      "modular": {
+        "intent": "CORRECTION",
+        "amount": 900
+      }
+    },
+    {
+      "name": "correction_without_draft",
+      "input": "nahi, 800 nahi, 900 rupaye.",
+      "inline": {
+        "intent": "DISCARD"
+      },
+      "modular": {
+        "intent": "DISCARD"
+      }
+    },
+    {
+      "name": "confirmation_token",
+      "input": "haan",
+      "inline": {
+        "intent": "CONFIRM"
+      },
+      "modular": {
+        "intent": "CONFIRM"
+      }
+    }
+  ],
+  "correction_merge_observation": {
+    "method": "Reproduced the object-spread amount update used by the current handlers. This is source-level state simulation, not a browser execution.",
+    "input": "nahi, 800 nahi, 5000 rupaye.",
+    "previous_amount": 800,
+    "next_amount": 5000,
+    "retained_requires_verification": false
+  },
+  "interpretation": "Diagnostic observations, not a passing acceptance suite. Known limitations remain unchanged; this report accompanies documentation only.",
+  "not_tested": [
+    "Physical microphone transcription",
+    "Hindi/Telugu browser recognition",
+    "React timer and recognition callback behavior",
+    "Durable browser storage",
+    "WhatsApp sending or UPI settlement",
+    "Speech latency",
+    "Docker runtime",
+    "Vite production build",
+    "Merchant outcomes"
+  ]
+}

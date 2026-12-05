@@ -1,10 +1,15 @@
 # 🎙️ DhvaniVyapar (ध्वनि व्यापार)
 ### Zero-Touch Ambient Voice Ledger for Bharat's 65 Million Micro-Merchants
 
+## [Engineering Deep Dive →](ENGINEERING_DEEP_DIVE.md)
+
+Inside DhvaniVyapar: from spoken transactions to a browser ledger.
+Design decisions, standalone/source differences, parser checks, and prototype limits.
+
 [![Live App](https://img.shields.io/badge/Live_App-pranay207.github.io-emerald?style=for-the-badge&logo=googlechrome)](https://pranay207.github.io/dhvani-vyapar/)
 [![Demo Video](https://img.shields.io/badge/YouTube_Demo-Watch_Video-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=7-fQWl4Ncew)
 [![Hackathon](https://img.shields.io/badge/Scaler_x_Wispr_Flow-Round_2-amber?style=for-the-badge)](https://hackos.scaler.com/wispr/dashboard.html)
-[![Zero Secret Keys](https://img.shields.io/badge/Zero_Secret_Keys-100%25_Local-blue?style=for-the-badge)](https://github.com/Pranay207/dhvani-vyapar)
+[![No Application API Keys](https://img.shields.io/badge/Application_API_Keys-Not_Required-blue?style=for-the-badge)](ENGINEERING_DEEP_DIVE.md#practical-limits)
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=7-fQWl4Ncew" target="_blank">
@@ -47,11 +52,11 @@ Existing apps like Khatabook and Vyapar fail during peak business hours because 
 
 ---
 
-## 💰 Quantifiable Economic Impact & Bharat ROI
+## 💰 Proposed Economic Impact & Bharat ROI
 
-According to Indian retail benchmarks (BCG & Khatabook MSME field reports), informal Kirana commerce operates on narrow 5–8% margins where operational leakage directly threatens livelihoods. DhvaniVyapar delivers immediate, measurable economic gains:
+The following table contains **illustrative pitch targets, not measured merchant outcomes**. No controlled before/after study, revenue-leakage measurement, or debt-recovery evaluation is recorded here. See the [engineering verification](ENGINEERING_DEEP_DIVE.md#recorded-outcomes) for the checks actually performed.
 
-| Core Business Metric | Before DhvaniVyapar (Paper / Manual Apps) | With DhvaniVyapar (Ambient Voice OS) | Measurable Economic Gain |
+| Core Business Metric | Before DhvaniVyapar (Paper / Manual Apps) | With DhvaniVyapar (Ambient Voice OS) | Illustrative Target |
 | :--- | :--- | :--- | :---: |
 | **Nightly Ledger Balancing** | 90 minutes of stressful manual tallying | **Under 5 minutes** (1-click CSV export) | **>94% time saved every single day** |
 | **Unrecorded Credit Leakage** | 10% to 15% of credit forgotten during peak rush | **0% leakage** (recorded hands-free at second of sale) | **+₹8,000–₹15,000 / month retained** |
